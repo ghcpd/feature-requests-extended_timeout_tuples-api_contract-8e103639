@@ -1,0 +1,57 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: psf/requests
+- Local repo: /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_claude-opus-4.6_l8p581ts/repo  (read & edit files here)
+- Docker container: bugbash-fd94837a  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Timeout validation no longer rejects bad tuple values after upgrade
+
+Hi,
+
+I just upgraded to the latest version of requests and noticed something weird with timeout handling.
+
+Previously, if I accidentally passed a timeout with too many values — like a tuple with three numbers — requests would throw a ValueError telling me the format was wrong. That was really helpful because it caught a bug in my config where I was inadvertently passing an extra value.
+
+After the upgrade, the same code runs without any error at all. The request just goes through silently. I'm not sure what it's doing with that third value — maybe ignoring it? — but either way, it used to tell me I made a mistake and now it doesn't.
+
+I noticed this because we have some integration tests that verify our timeout error handling works correctly, and they started failing after the upgrade. Specifically, the tests that expect a ValueError when passing malformed timeout tuples no longer get that error.
+
+I'm not sure if this is intentional, maybe you changed the timeout format to accept more values? But if so, that's a breaking change for anyone who was relying on the validation to catch bad input.
+
+My environment:
+- Python 3.10
+- requests latest from main
+- Ubuntu 22.04
+
+Is this a regression or was it deliberate? If deliberate, it would be nice to have it documented somewhere. Thanks!
+
+## Setup (if needed)
+```bash
+docker exec bugbash-fd94837a bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_claude-opus-4.6_l8p581ts/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-fd94837a bash -c "cd /repo && python3 -m pytest tests/test_requests.py::TestTimeout::test_invalid_timeout[timeout0-(connect, read)] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_claude-opus-4.6_l8p581ts/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_claude-opus-4.6_l8p581ts/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-fd94837a bash -c "cd /repo && python3 -m pytest tests/test_requests.py::TestTimeout::test_invalid_timeout[timeout0-(connect, read)] -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_claude-opus-4.6_l8p581ts/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
