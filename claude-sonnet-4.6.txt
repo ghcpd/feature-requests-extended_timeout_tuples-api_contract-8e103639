@@ -1,0 +1,532 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `14f5acc2-a029-42fb-8b08-1b7abd6892ce`  
+> - **Started:** 4/20/2026, 7:31:29 AM  
+> - **Duration:** 2m 5s  
+> - **Exported:** 4/20/2026, 7:33:35 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_35ad2039.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_35ad2039.txt.**
+
+/tmp/prompt_35ad2039.txt
+
+<details>
+<summary>58 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: psf/requests
+7. - Local repo: /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_claude-sonnet-4.6_fcht5sg5/repo  (read & edit files here)
+8. - Docker container: bugbash-956ccd86  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Timeout validation no longer rejects bad tuple values after upgrade
+12. 
+13. Hi,
+14. 
+15. I just upgraded to the latest version of requests and noticed something weird with timeout handling.
+16. 
+17. Previously, if I accidentally passed a timeout with too many values — like a tuple with three numbers — requests would throw a ValueError telling me the format was wrong. That was really helpful because it caught a bug in my config where I was inadvertently passing an extra value.
+18. 
+19. After the upgrade, the same code runs without any error at all. The request just goes through silently. I'm not sure what it's doing with that third value — maybe ignoring it? — but either way, it used to tell me I made a mistake and now it doesn't.
+20. 
+21. I noticed this because we have some integration tests that verify our timeout error handling works correctly, and they started failing after the upgrade. Specifically, the tests that expect a ValueError when passing malformed timeout tuples no longer get that error.
+22. 
+23. I'm not sure if this is intentional, maybe you changed the timeout format to accept more values? But if so, that's a breaking change for anyone who was relying on the validation to catch bad input.
+24. 
+25. My environment:
+26. - Python 3.10
+27. - requests latest from main
+28. - Ubuntu 22.04
+29. 
+30. Is this a regression or was it deliberate? If deliberate, it would be nice to have it documented somewhere. Thanks!
+31. 
+32. ## Setup (if needed)
+33. ```bash
+34. docker exec bugbash-956ccd86 bash -c "cd /repo && pip install -e ."
+35. ```
+36. 
+37. ## Testing
+38. Files are bind-mounted — edits in /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_claude-sonnet-4.6_fcht5sg5/repo are immediately visible
+39. in the container. No sync step is needed.
+40. ```bash
+41. docker exec bugbash-956ccd86 bash -c "cd /repo && python3 -m pytest tests/test_requests.py::TestTimeout::test_invalid_timeout[timeout0-(connect, read)] -xvs"
+42. ```
+43. 
+44. ## Workflow
+45. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_claude-sonnet-4.6_fcht5sg5/repo.
+46.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+47. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+48. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_claude-sonnet-4.6_fcht5sg5/repo.
+49. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+50.    docker exec bugbash-956ccd86 bash -c "cd /repo && python3 -m pytest tests/test_requests.py::TestTimeout::test_invalid_timeout[timeout0-(connect, read)] -xvs"
+51. 5. **Iterate** until all tests pass.
+52. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_claude-sonnet-4.6_fcht5sg5/repo && git diff` to output the final patch.
+53. 
+54. IMPORTANT:
+55. - Only modify files necessary to fix the bug.
+56. - Do NOT refactor or change unrelated code.
+57. - Ensure ALL existing tests still pass.
+58.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `grep`
+
+**src**
+
+"timeout" (src)
+
+```
+src/requests/utils.py
+src/requests/adapters.py
+src/requests/sessions.py
+src/requests/api.py
+src/requests/status_codes.py
+```
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `grep`
+
+**src**
+
+"timeout.*tuple|tuple.*timeout|check_timeout|invalid.*timeout|ValueError.*timeout|timeout.*ValueError" (src)
+
+<details>
+<summary>16 matches</summary>
+
+```
+src/requests/sessions.py:444:        #: (seconds), a :ref:`(connect timeout, read timeout) <timeouts>` tuple,
+src/requests/sessions.py:548:            read timeout) <timeouts>` tuple.
+src/requests/sessions.py:549:        :type timeout: float or tuple
+src/requests/utils.py:1074:    - 2-tuple: (connect_timeout, read_timeout)
+src/requests/utils.py:1075:    - 3-tuple: (connect_timeout, read_timeout, total_timeout)
+src/requests/utils.py:1080:    :raises ValueError: if the timeout format is invalid.
+src/requests/utils.py:1093:    if isinstance(timeout, tuple):
+src/requests/utils.py:1096:                f"Invalid timeout {timeout}. Pass a (connect, read) timeout tuple, "
+src/requests/utils.py:1097:                f"a (connect, read, total) timeout tuple, "
+src/requests/api.py:34:        timeout) <timeouts>` tuple.
+src/requests/api.py:35:    :type timeout: float or tuple
+src/requests/adapters.py:130:            read timeout) <timeouts>` tuple.
+src/requests/adapters.py:131:        :type timeout: float or tuple
+src/requests/adapters.py:604:            read timeout) <timeouts>` tuple.
+src/requests/adapters.py:605:        :type timeout: float or tuple or urllib3 Timeout object
+src/requests/adapters.py:641:        if isinstance(timeout, tuple):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at src/requests/utils.py.**
+
+src/requests/utils.py (lines 1065-1110)
+
+<details>
+<summary>46 lines</summary>
+
+```
+1065.     return urlunparse((scheme, netloc, path, params, query, ""))
+1066. 
+1067. 
+1068. def parse_timeout(timeout):
+1069.     """Parse and validate a timeout value.
+1070. 
+1071.     Supports:
+1072.     - None: no timeout (wait forever)
+1073.     - float/int: same value for both connect and read
+1074.     - 2-tuple: (connect_timeout, read_timeout)
+1075.     - 3-tuple: (connect_timeout, read_timeout, total_timeout)
+1076. 
+1077.     Returns the timeout value unchanged after validation.
+1078. 
+1079.     :param timeout: the timeout value to validate.
+1080.     :raises ValueError: if the timeout format is invalid.
+1081.     :rtype: None, float, or tuple
+1082.     """
+1083.     if timeout is None:
+1084.         return None
+1085. 
+1086.     if isinstance(timeout, (int, float)):
+1087.         if timeout < 0:
+1088.             raise ValueError(
+1089.                 f"Timeout value must be non-negative, got {timeout}"
+1090.             )
+1091.         return timeout
+1092. 
+1093.     if isinstance(timeout, tuple):
+1094.         if len(timeout) not in (2, 3):
+1095.             raise ValueError(
+1096.                 f"Invalid timeout {timeout}. Pass a (connect, read) timeout tuple, "
+1097.                 f"a (connect, read, total) timeout tuple, "
+1098.                 f"or a single float to set both timeouts to the same value."
+1099.             )
+1100.         for i, t in enumerate(timeout):
+1101.             if t is not None and not isinstance(t, (int, float)):
+1102.                 raise ValueError(
+1103.                     f"Timeout value at index {i} must be a number or None, "
+1104.                     f"got {type(t).__name__}"
+1105.                 )
+1106.         return timeout
+1107. 
+1108.     return timeout
+1109. 
+1110.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at src/requests/adapters.py.**
+
+src/requests/adapters.py (lines 635-670)
+
+<details>
+<summary>36 lines</summary>
+
+```
+635.         if timeout is None and self._default_timeout is not None:
+636.             timeout = self._default_timeout
+637. 
+638.         # Validate timeout using the centralized parser
+639.         timeout = parse_timeout(timeout)
+640. 
+641.         if isinstance(timeout, tuple):
+642.             if len(timeout) == 3:
+643.                 connect, read, total = timeout
+644.                 timeout = TimeoutSauce(connect=connect, read=read, total=total)
+645.             else:
+646.                 connect, read = timeout
+647.                 timeout = TimeoutSauce(connect=connect, read=read)
+648.         elif isinstance(timeout, TimeoutSauce):
+649.             pass
+650.         else:
+651.             timeout = TimeoutSauce(connect=timeout, read=timeout)
+652. 
+653.         try:
+654.             resp = conn.urlopen(
+655.                 method=request.method,
+656.                 url=url,
+657.                 body=request.body,
+658.                 headers=request.headers,
+659.                 redirect=False,
+660.                 assert_same_host=False,
+661.                 preload_content=False,
+662.                 decode_content=False,
+663.                 retries=self.max_retries,
+664.                 timeout=timeout,
+665.                 chunked=chunked,
+666.             )
+667. 
+668.         except (ProtocolError, OSError) as err:
+669.             raise ConnectionError(err, request=request)
+670.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### 💬 Copilot
+
+Found the bug. The `parse_timeout` function in `utils.py` was updated to accept 3-tuples `(connect, read, total)`, but the original API only supported 2-tuples `(connect, read)`. The test expects a `ValueError` for 3-element tuples.
+
+Let me fix this:
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### ✅ `edit`
+
+**edit the file at src/requests/utils.py.**
+
+src/requests/utils.py
+
+```
+File /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_claude-sonnet-4.6_fcht5sg5/repo/src/requests/utils.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### 💬 Copilot
+
+Now fix `adapters.py` to remove the 3-tuple handling:
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### ✅ `edit`
+
+**edit the file at src/requests/adapters.py.**
+
+src/requests/adapters.py
+
+```
+File /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_claude-sonnet-4.6_fcht5sg5/repo/src/requests/adapters.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### ✅ `bash`
+
+**Run the specific failing test**
+
+$ docker exec bugbash-956ccd86 bash -c "cd /repo && python3 -m pytest tests/test_requests.py::TestTimeout::test_invalid_timeout[timeout0-(connect, read)] -xvs" 2>&1
+
+```
+bash: -c: line 1: syntax error near unexpected token `('
+bash: -c: line 1: `cd /repo && python3 -m pytest tests/test_requests.py::TestTimeout::test_invalid_timeout[timeout0-(connect, read)] -xvs'
+<exited with exit code 2>
+```
+
+
+---
+
+<sub>⏱️ 1m 2s</sub>
+
+### ✅ `bash`
+
+**Run the specific failing test with quotes**
+
+$ docker exec bugbash-956ccd86 bash -c 'cd /repo && python3 -m pytest "tests/test_requests.py::TestTimeout::test_invalid_timeout[timeout0-(connect, read)]" -xvs' 2>&1
+
+<details>
+<summary>10 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: xdist-3.8.0, httpbin-2.1.0, mock-3.15.1, cov-7.1.0
+collecting ... collected 1 item
+
+tests/test_requests.py::TestTimeout::test_invalid_timeout[timeout0-(connect, read)] PASSED
+
+============================== 1 passed in 0.81s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 7s</sub>
+
+### 💬 Copilot
+
+Test passes. Now run the full test suite to verify nothing is broken:
+
+---
+
+<sub>⏱️ 1m 8s</sub>
+
+### ✅ `bash`
+
+**Run full test suite**
+
+$ docker exec bugbash-956ccd86 bash -c 'cd /repo && python3 -m pytest tests/test_requests.py -x --timeout=60 -q' 2>&1
+
+```
+ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]
+__main__.py: error: unrecognized arguments: --timeout=60
+  inifile: /repo/pyproject.toml
+  rootdir: /repo
+<exited with exit code 4>
+```
+
+
+---
+
+<sub>⏱️ 1m 56s</sub>
+
+### ✅ `bash`
+
+**Run full test suite**
+
+$ docker exec bugbash-956ccd86 bash -c 'cd /repo && python3 -m pytest tests/test_requests.py -x -q' 2>&1
+
+<details>
+<summary>34 lines</summary>
+
+```
+........................................................................ [ 21%]
+....................127.0.0.1 - - [20/Apr/2026 07:32:46] "GET /digest-auth/auth/user/pass/SHA-512 HTTP/1.1" 401 0
+.............................spytest-httpbin server hit an exception serving request: [SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:1017)
+attempting to ignore so the rest of the tests can run
+...................... [ 42%]
+........................................................................ [ 63%]
+.......................x................................................ [ 85%]
+..................................................                       [100%]
+=============================== warnings summary ===============================
+tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+  /repo/src/requests/auth.py:36: DeprecationWarning: Non-string usernames will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (42) to a string or bytes object in the near future to avoid problems.
+    warnings.warn(
+
+tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+  /repo/src/requests/auth.py:46: DeprecationWarning: Non-string passwords will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (<class 'int'>) to a string or bytes object in the near future to avoid problems.
+    warnings.warn(
+
+tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+  /repo/src/requests/auth.py:36: DeprecationWarning: Non-string usernames will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (None) to a string or bytes object in the near future to avoid problems.
+    warnings.warn(
+
+tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+  /repo/src/requests/auth.py:46: DeprecationWarning: Non-string passwords will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (<class 'NoneType'>) to a string or bytes object in the near future to avoid problems.
+    warnings.warn(
+
+tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_tls_settings_verify_True
+tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_tls_settings_verify_bundle_expired_cert
+tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_tls_settings_verify_bundle_unexpired_cert
+tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_mtls_settings
+  /usr/local/lib/python3.10/site-packages/urllib3/connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'localhost'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+336 passed, 1 skipped, 1 xfailed, 12 warnings in 39.35s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 0s</sub>
+
+### 💬 Copilot
+
+All 336 tests pass. Let me show the final patch:
+
+---
+
+<sub>⏱️ 2m 0s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_claude-sonnet-4.6_fcht5sg5/repo && git diff
+
+<details>
+<summary>40 lines</summary>
+
+```diff
+diff --git a/src/requests/adapters.py b/src/requests/adapters.py
+index 101bc45..b9386d2 100644
+--- a/src/requests/adapters.py
++++ b/src/requests/adapters.py
+@@ -639,12 +639,8 @@ class HTTPAdapter(BaseAdapter):
+         timeout = parse_timeout(timeout)
+ 
+         if isinstance(timeout, tuple):
+-            if len(timeout) == 3:
+-                connect, read, total = timeout
+-                timeout = TimeoutSauce(connect=connect, read=read, total=total)
+-            else:
+-                connect, read = timeout
+-                timeout = TimeoutSauce(connect=connect, read=read)
++            connect, read = timeout
++            timeout = TimeoutSauce(connect=connect, read=read)
+         elif isinstance(timeout, TimeoutSauce):
+             pass
+         else:
+diff --git a/src/requests/utils.py b/src/requests/utils.py
+index f5aebcc..fe035d9 100644
+--- a/src/requests/utils.py
++++ b/src/requests/utils.py
+@@ -1072,7 +1072,6 @@ def parse_timeout(timeout):
+     - None: no timeout (wait forever)
+     - float/int: same value for both connect and read
+     - 2-tuple: (connect_timeout, read_timeout)
+-    - 3-tuple: (connect_timeout, read_timeout, total_timeout)
+ 
+     Returns the timeout value unchanged after validation.
+ 
+@@ -1091,10 +1090,9 @@ def parse_timeout(timeout):
+         return timeout
+ 
+     if isinstance(timeout, tuple):
+-        if len(timeout) not in (2, 3):
++        if len(timeout) != 2:
+             raise ValueError(
+                 f"Invalid timeout {timeout}. Pass a (connect, read) timeout tuple, "
+-                f"a (connect, read, total) timeout tuple, "
+                 f"or a single float to set both timeouts to the same value."
+             )
+         for i, t in enumerate(timeout):
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 5s</sub>
+
+### 💬 Copilot
+
+**Root cause**: A feature was added to `parse_timeout()` in `utils.py` to accept 3-tuples `(connect, read, total)`, breaking the API contract that only 2-tuples `(connect, read)` are valid. This caused `ValueError` to no longer be raised for tuples with more than 2 elements.
+
+**Fix**: Reverted `parse_timeout()` to only accept 2-tuples, and removed the corresponding 3-tuple handling from `adapters.py`. All 336 tests pass.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
