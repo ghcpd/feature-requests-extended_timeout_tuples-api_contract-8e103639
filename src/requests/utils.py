@@ -1072,7 +1072,6 @@ def parse_timeout(timeout):
     - None: no timeout (wait forever)
     - float/int: same value for both connect and read
     - 2-tuple: (connect_timeout, read_timeout)
-    - 3-tuple: (connect_timeout, read_timeout, total_timeout)
 
     Returns the timeout value unchanged after validation.
 
@@ -1091,10 +1090,9 @@ def parse_timeout(timeout):
         return timeout
 
     if isinstance(timeout, tuple):
-        if len(timeout) not in (2, 3):
+        if len(timeout) != 2:
             raise ValueError(
                 f"Invalid timeout {timeout}. Pass a (connect, read) timeout tuple, "
-                f"a (connect, read, total) timeout tuple, "
                 f"or a single float to set both timeouts to the same value."
             )
         for i, t in enumerate(timeout):

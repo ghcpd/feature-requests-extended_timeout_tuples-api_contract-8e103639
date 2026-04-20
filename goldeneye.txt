@@ -1,0 +1,1261 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `42261770-7832-44b1-af25-9bc2d6628333`  
+> - **Started:** 4/20/2026, 7:31:29 AM  
+> - **Duration:** 2m 56s  
+> - **Exported:** 4/20/2026, 7:34:26 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_c3620887.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_c3620887.txt.**
+
+/tmp/prompt_c3620887.txt
+
+<details>
+<summary>58 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: psf/requests
+7. - Local repo: /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo  (read & edit files here)
+8. - Docker container: bugbash-756cf0b6  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Timeout validation no longer rejects bad tuple values after upgrade
+12. 
+13. Hi,
+14. 
+15. I just upgraded to the latest version of requests and noticed something weird with timeout handling.
+16. 
+17. Previously, if I accidentally passed a timeout with too many values — like a tuple with three numbers — requests would throw a ValueError telling me the format was wrong. That was really helpful because it caught a bug in my config where I was inadvertently passing an extra value.
+18. 
+19. After the upgrade, the same code runs without any error at all. The request just goes through silently. I'm not sure what it's doing with that third value — maybe ignoring it? — but either way, it used to tell me I made a mistake and now it doesn't.
+20. 
+21. I noticed this because we have some integration tests that verify our timeout error handling works correctly, and they started failing after the upgrade. Specifically, the tests that expect a ValueError when passing malformed timeout tuples no longer get that error.
+22. 
+23. I'm not sure if this is intentional, maybe you changed the timeout format to accept more values? But if so, that's a breaking change for anyone who was relying on the validation to catch bad input.
+24. 
+25. My environment:
+26. - Python 3.10
+27. - requests latest from main
+28. - Ubuntu 22.04
+29. 
+30. Is this a regression or was it deliberate? If deliberate, it would be nice to have it documented somewhere. Thanks!
+31. 
+32. ## Setup (if needed)
+33. ```bash
+34. docker exec bugbash-756cf0b6 bash -c "cd /repo && pip install -e ."
+35. ```
+36. 
+37. ## Testing
+38. Files are bind-mounted — edits in /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo are immediately visible
+39. in the container. No sync step is needed.
+40. ```bash
+41. docker exec bugbash-756cf0b6 bash -c "cd /repo && python3 -m pytest tests/test_requests.py::TestTimeout::test_invalid_timeout[timeout0-(connect, read)] -xvs"
+42. ```
+43. 
+44. ## Workflow
+45. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo.
+46.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+47. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+48. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo.
+49. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+50.    docker exec bugbash-756cf0b6 bash -c "cd /repo && python3 -m pytest tests/test_requests.py::TestTimeout::test_invalid_timeout[timeout0-(connect, read)] -xvs"
+51. 5. **Iterate** until all tests pass.
+52. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo && git diff` to output the final patch.
+53. 
+54. IMPORTANT:
+55. - Only modify files necessary to fix the bug.
+56. - Do NOT refactor or change unrelated code.
+57. - Ensure ALL existing tests still pass.
+58.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `bash`
+
+**Check repo status and container image**
+
+$ git --no-pager status --short && printf '\nDEPS_IMAGE=%s\n' "$DEPS_IMAGE"
+
+```
+?? final_prompt.txt
+
+DEPS_IMAGE=
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `sql`
+
+**Track bugfix todos**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Track bugfix todos",
+  "query": "INSERT INTO todos (id, title, description, status) VALUES\n  ('inspect-timeout', 'Inspect timeout handling', 'Find the regression in source code without reading tests first.', 'in_progress'),\n  ('fix-timeout', 'Patch timeout validation', 'Restore correct tuple timeout validation behavior.', 'pending'),\n  ('validate-timeout', 'Validate with tests', 'Run the targeted and relevant test suite in the container.', 'pending');"
+}
+```
+
+</details>
+
+```
+3 row(s) inserted. Last inserted row ID: 3.
+```
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "timeout|TimeoutSauce",
+  "path": "/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>73 lines</summary>
+
+```
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py:165:        timeout=None,
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py:268:                    timeout=timeout,
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py:388:        "timeout",
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py:443:        #: Default timeout for requests sent from this session. Can be a float
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py:444:        #: (seconds), a :ref:`(connect timeout, read timeout) <timeouts>` tuple,
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py:446:        self.timeout = None
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py:518:        timeout=None,
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py:546:        :param timeout: (optional) How many seconds to wait for the server to send
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py:547:            data before giving up, as a float, or a :ref:`(connect timeout,
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py:548:            read timeout) <timeouts>` tuple.
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py:549:        :type timeout: float or tuple
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py:593:            "timeout": timeout,
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py:694:        # Apply session-level default timeout if none was explicitly provided
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py:695:        if kwargs.get("timeout") is None and self.timeout is not None:
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py:696:            kwargs["timeout"] = self.timeout
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1068:def parse_timeout(timeout):
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1069:    """Parse and validate a timeout value.
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1072:    - None: no timeout (wait forever)
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1074:    - 2-tuple: (connect_timeout, read_timeout)
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1075:    - 3-tuple: (connect_timeout, read_timeout, total_timeout)
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1077:    Returns the timeout value unchanged after validation.
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1079:    :param timeout: the timeout value to validate.
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1080:    :raises ValueError: if the timeout format is invalid.
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1083:    if timeout is None:
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1086:    if isinstance(timeout, (int, float)):
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1087:        if timeout < 0:
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1089:                f"Timeout value must be non-negative, got {timeout}"
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1091:        return timeout
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1093:    if isinstance(timeout, tuple):
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1094:        if len(timeout) not in (2, 3):
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1096:                f"Invalid timeout {timeout}. Pass a (connect, read) timeout tuple, "
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1097:                f"a (connect, read, total) timeout tuple, "
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1098:                f"or a single float to set both timeouts to the same value."
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1100:        for i, t in enumerate(timeout):
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1106:        return timeout
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py:1108:    return timeout
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/api.py:32:    :param timeout: (optional) How many seconds to wait for the server to send data
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/api.py:33:        before giving up, as a float, or a :ref:`(connect timeout, read
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/api.py:34:        timeout) <timeouts>` tuple.
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/api.py:35:    :type timeout: float or tuple
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/status_codes.py:63:    408: ("request_timeout", "timeout"),
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/status_codes.py:97:    504: ("gateway_timeout",),
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:29:from urllib3.util import Timeout as TimeoutSauce
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:54:    parse_timeout,
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:122:        self, request, stream=False, timeout=None, verify=True, cert=None, proxies=None
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:128:        :param timeout: (optional) How long to wait for the server to send
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:129:            data before giving up, as a float, or a :ref:`(connect timeout,
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:130:            read timeout) <timeouts>` tuple.
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:131:        :type timeout: float or tuple
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:157:        connections and connection timeouts, never to requests where data has
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:178:        "_default_timeout",
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:187:        default_timeout=None,
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:195:        self._default_timeout = default_timeout
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:596:        self, request, stream=False, timeout=None, verify=True, cert=None, proxies=None
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:602:        :param timeout: (optional) How long to wait for the server to send
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:603:            data before giving up, as a float, or a :ref:`(connect timeout,
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:604:            read timeout) <timeouts>` tuple.
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:605:        :type timeout: float or tuple or urllib3 Timeout object
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:626:            timeout=timeout,
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:634:        # Apply adapter-level default timeout when no timeout is specified
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:635:        if timeout is None and self._default_timeout is not None:
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:636:            timeout = self._default_timeout
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:638:        # Validate timeout using the centralized parser
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:639:        timeout = parse_timeout(timeout)
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:641:        if isinstance(timeout, tuple):
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:642:            if len(timeout) == 3:
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:643:                connect, read, total = timeout
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:644:                timeout = TimeoutSauce(connect=connect, read=read, total=total)
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:646:                connect, read = timeout
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:647:                timeout = TimeoutSauce(connect=connect, read=read)
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:648:        elif isinstance(timeout, TimeoutSauce):
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:651:            timeout = TimeoutSauce(connect=timeout, read=timeout)
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py:664:                timeout=timeout,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py.**
+
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. """
+2. requests.adapters
+3. ~~~~~~~~~~~~~~~~~
+4. 
+5. This module contains the transport adapters that Requests uses to define
+6. and maintain connections.
+7. """
+8. 
+9. import os.path
+10. import socket  # noqa: F401
+11. import typing
+12. import warnings
+13. 
+14. from urllib3.exceptions import (
+15.     ClosedPoolError,
+16.     ConnectTimeoutError,
+17.     LocationValueError,
+18.     MaxRetryError,
+19.     NewConnectionError,
+20.     ProtocolError,
+21.     ReadTimeoutError,
+22.     ResponseError,
+23. )
+24. from urllib3.exceptions import HTTPError as _HTTPError
+25. from urllib3.exceptions import InvalidHeader as _InvalidHeader
+26. from urllib3.exceptions import ProxyError as _ProxyError
+27. from urllib3.exceptions import SSLError as _SSLError
+28. from urllib3.poolmanager import PoolManager, proxy_from_url
+29. from urllib3.util import Timeout as TimeoutSauce
+30. from urllib3.util import parse_url
+31. from urllib3.util.retry import Retry
+32. 
+33. from .auth import _basic_auth_str
+34. from .compat import basestring, urlparse
+35. from .cookies import extract_cookies_to_jar
+36. from .exceptions import (
+37.     ConnectionError,
+38.     ConnectTimeout,
+39.     InvalidHeader,
+40.     InvalidProxyURL,
+41.     InvalidSchema,
+42.     InvalidURL,
+43.     ProxyError,
+44.     ReadTimeout,
+45.     RetryError,
+46.     SSLError,
+47. )
+48. from .models import Response
+49. from .structures import CaseInsensitiveDict
+50. from .utils import (
+51.     DEFAULT_CA_BUNDLE_PATH,
+52.     get_auth_from_url,
+53.     get_encoding_from_headers,
+54.     parse_timeout,
+55.     prepend_scheme_if_needed,
+56.     select_proxy,
+57.     urldefragauth,
+58. )
+59. 
+60. try:
+61.     from urllib3.contrib.socks import SOCKSProxyManager
+62. except ImportError:
+63. 
+64.     def SOCKSProxyManager(*args, **kwargs):
+65.         raise InvalidSchema("Missing dependencies for SOCKS support.")
+66. 
+67. 
+68. if typing.TYPE_CHECKING:
+69.     from .models import PreparedRequest
+70. 
+71. 
+72. DEFAULT_POOLBLOCK = False
+73. DEFAULT_POOLSIZE = 10
+74. DEFAULT_RETRIES = 0
+75. DEFAULT_POOL_TIMEOUT = None
+76. 
+77. 
+78. def _urllib3_request_context(
+79.     request: "PreparedRequest",
+80.     verify: "bool | str | None",
+81.     client_cert: "tuple[str, str] | str | None",
+82.     poolmanager: "PoolManager",
+83. ) -> "(dict[str, typing.Any], dict[str, typing.Any])":
+84.     host_params = {}
+85.     pool_kwargs = {}
+86.     parsed_request_url = urlparse(request.url)
+87.     scheme = parsed_request_url.scheme.lower()
+88.     port = parsed_request_url.port
+89. 
+90.     cert_reqs = "CERT_REQUIRED"
+91.     if verify is False:
+92.         cert_reqs = "CERT_NONE"
+93.     elif isinstance(verify, str):
+94.         if not os.path.isdir(verify):
+95.             pool_kwargs["ca_certs"] = verify
+96.         else:
+97.             pool_kwargs["ca_cert_dir"] = verify
+98.     pool_kwargs["cert_reqs"] = cert_reqs
+99.     if client_cert is not None:
+100.         if isinstance(client_cert, tuple) and len(client_cert) == 2:
+101.             pool_kwargs["cert_file"] = client_cert[0]
+102.             pool_kwargs["key_file"] = client_cert[1]
+103.         else:
+104.             # According to our docs, we allow users to specify just the client
+105.             # cert path
+106.             pool_kwargs["cert_file"] = client_cert
+107.     host_params = {
+108.         "scheme": scheme,
+109.         "host": parsed_request_url.hostname,
+110.         "port": port,
+111.     }
+112.     return host_params, pool_kwargs
+113. 
+114. 
+115. class BaseAdapter:
+116.     """The Base Transport Adapter"""
+117. 
+118.     def __init__(self):
+119.         super().__init__()
+120. 
+121.     def send(
+122.         self, request, stream=False, timeout=None, verify=True, cert=None, proxies=None
+123.     ):
+124.         """Sends PreparedRequest object. Returns Response object.
+125. 
+126.         :param request: The :class:`PreparedRequest <PreparedRequest>` being sent.
+127.         :param stream: (optional) Whether to stream the request content.
+128.         :param timeout: (optional) How long to wait for the server to send
+129.             data before giving up, as a float, or a :ref:`(connect timeout,
+130.             read timeout) <timeouts>` tuple.
+131.         :type timeout: float or tuple
+132.         :param verify: (optional) Either a boolean, in which case it controls whether we verify
+133.             the server's TLS certificate, or a string, in which case it must be a path
+134.             to a CA bundle to use
+135.         :param cert: (optional) Any user-provided SSL certificate to be trusted.
+136.         :param proxies: (optional) The proxies dictionary to apply to the request.
+137.         """
+138.         raise NotImplementedError
+139. 
+140.     def close(self):
+141.         """Cleans up adapter specific items."""
+142.         raise NotImplementedError
+143. 
+144. 
+145. class HTTPAdapter(BaseAdapter):
+146.     """The built-in HTTP Adapter for urllib3.
+147. 
+148.     Provides a general-case interface for Requests sessions to contact HTTP and
+149.     HTTPS urls by implementing the Transport Adapter interface. This class will
+150.     usually be created by the :class:`Session <Session>` class under the
+151.     covers.
+152. 
+153.     :param pool_connections: The number of urllib3 connection pools to cache.
+154.     :param pool_maxsize: The maximum number of connections to save in the pool.
+155.     :param max_retries: The maximum number of retries each connection
+156.         should attempt. Note, this applies only to failed DNS lookups, socket
+157.         connections and connection timeouts, never to requests where data has
+158.         made it to the server. By default, Requests does not retry failed
+159.         connections. If you need granular control over the conditions under
+160.         which we retry a request, import urllib3's ``Retry`` class and pass
+161.         that instead.
+162.     :param pool_block: Whether the connection pool should block for connections.
+163. 
+164.     Usage::
+165. 
+166.       >>> import requests
+167.       >>> s = requests.Session()
+168.       >>> a = requests.adapters.HTTPAdapter(max_retries=3)
+169.       >>> s.mount('http://', a)
+170.     """
+171. 
+172.     __attrs__ = [
+173.         "max_retries",
+174.         "config",
+175.         "_pool_connections",
+176.         "_pool_maxsize",
+177.         "_pool_block",
+178.         "_default_timeout",
+179.     ]
+180. 
+181.     def __init__(
+182.         self,
+183.         pool_connections=DEFAULT_POOLSIZE,
+184.         pool_maxsize=DEFAULT_POOLSIZE,
+185.         max_retries=DEFAULT_RETRIES,
+186.         pool_block=DEFAULT_POOLBLOCK,
+187.         default_timeout=None,
+188.     ):
+189.         if max_retries == DEFAULT_RETRIES:
+190.             self.max_retries = Retry(0, read=False)
+191.         else:
+192.             self.max_retries = Retry.from_int(max_retries)
+193.         self.config = {}
+194.         self.proxy_manager = {}
+195.         self._default_timeout = default_timeout
+196. 
+197.         super().__init__()
+198. 
+199.         self._pool_connections = pool_connections
+200.         self._pool_maxsize = pool_maxsize
+201.         self._pool_block = pool_block
+202. 
+203.         self.init_poolmanager(pool_connections, pool_maxsize, block=pool_block)
+204. 
+205.     def __getstate__(self):
+206.         return {attr: getattr(self, attr, None) for attr in self.__attrs__}
+207. 
+208.     def __setstate__(self, state):
+209.         # Can't handle by adding 'proxy_manager' to self.__attrs__ because
+210.         # self.poolmanager uses a lambda function, which isn't pickleable.
+211.         self.proxy_manager = {}
+212.         self.config = {}
+213. 
+214.         for attr, value in state.items():
+215.             setattr(self, attr, value)
+216. 
+217.         self.init_poolmanager(
+218.             self._pool_connections, self._pool_maxsize, block=self._pool_block
+219.         )
+220. 
+221.     def init_poolmanager(
+222.         self, connections, maxsize, block=DEFAULT_POOLBLOCK, **pool_kwargs
+223.     ):
+224.         """Initializes a urllib3 PoolManager.
+225. 
+226.         This method should not be called from user code, and is only
+227.         exposed for use when subclassing the
+228.         :class:`HTTPAdapter <requests.adapters.HTTPAdapter>`.
+229. 
+230.         :param connections: The number of urllib3 connection pools to cache.
+231.         :param maxsize: The maximum number of connections to save in the pool.
+232.         :param block: Block when no free connections are available.
+233.         :param pool_kwargs: Extra keyword arguments used to initialize the Pool Manager.
+234.         """
+235.         # save these values for pickling
+236.         self._pool_connections = connections
+237.         self._pool_maxsize = maxsize
+238.         self._pool_block = block
+239. 
+240.         self.poolmanager = PoolManager(
+241.             num_pools=connections,
+242.             maxsize=maxsize,
+243.             block=block,
+244.             **pool_kwargs,
+245.         )
+246. 
+247.     def proxy_manager_for(self, proxy, **proxy_kwargs):
+248.         """Return urllib3 ProxyManager for the given proxy.
+249. 
+250.         This method should not be called from user code, and is only
+251.         exposed for use when subclassing the
+252.         :class:`HTTPAdapter <requests.adapters.HTTPAdapter>`.
+253. 
+254.         :param proxy: The proxy to return a urllib3 ProxyManager for.
+255.         :param proxy_kwargs: Extra keyword arguments used to configure the Proxy Manager.
+256.         :returns: ProxyManager
+257.         :rtype: urllib3.ProxyManager
+258.         """
+259.         if proxy in self.proxy_manager:
+260.             manager = self.proxy_manager[proxy]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/api.py.**
+
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/api.py (lines 1-220)
+
+<details>
+<summary>158 lines</summary>
+
+```
+1. """
+2. requests.api
+3. ~~~~~~~~~~~~
+4. 
+5. This module implements the Requests API.
+6. 
+7. :copyright: (c) 2012 by Kenneth Reitz.
+8. :license: Apache2, see LICENSE for more details.
+9. """
+10. 
+11. from . import sessions
+12. 
+13. 
+14. def request(method, url, **kwargs):
+15.     """Constructs and sends a :class:`Request <Request>`.
+16. 
+17.     :param method: method for the new :class:`Request` object: ``GET``, ``OPTIONS``, ``HEAD``, ``POST``, ``PUT``, ``PATCH``, or ``DELETE``.
+18.     :param url: URL for the new :class:`Request` object.
+19.     :param params: (optional) Dictionary, list of tuples or bytes to send
+20.         in the query string for the :class:`Request`.
+21.     :param data: (optional) Dictionary, list of tuples, bytes, or file-like
+22.         object to send in the body of the :class:`Request`.
+23.     :param json: (optional) A JSON serializable Python object to send in the body of the :class:`Request`.
+24.     :param headers: (optional) Dictionary of HTTP Headers to send with the :class:`Request`.
+25.     :param cookies: (optional) Dict or CookieJar object to send with the :class:`Request`.
+26.     :param files: (optional) Dictionary of ``'name': file-like-objects`` (or ``{'name': file-tuple}``) for multipart encoding upload.
+27.         ``file-tuple`` can be a 2-tuple ``('filename', fileobj)``, 3-tuple ``('filename', fileobj, 'content_type')``
+28.         or a 4-tuple ``('filename', fileobj, 'content_type', custom_headers)``, where ``'content_type'`` is a string
+29.         defining the content type of the given file and ``custom_headers`` a dict-like object containing additional headers
+30.         to add for the file.
+31.     :param auth: (optional) Auth tuple to enable Basic/Digest/Custom HTTP Auth.
+32.     :param timeout: (optional) How many seconds to wait for the server to send data
+33.         before giving up, as a float, or a :ref:`(connect timeout, read
+34.         timeout) <timeouts>` tuple.
+35.     :type timeout: float or tuple
+36.     :param allow_redirects: (optional) Boolean. Enable/disable GET/OPTIONS/POST/PUT/PATCH/DELETE/HEAD redirection. Defaults to ``True``.
+37.     :type allow_redirects: bool
+38.     :param proxies: (optional) Dictionary mapping protocol to the URL of the proxy.
+39.     :param verify: (optional) Either a boolean, in which case it controls whether we verify
+40.             the server's TLS certificate, or a string, in which case it must be a path
+41.             to a CA bundle to use. Defaults to ``True``.
+42.     :param stream: (optional) if ``False``, the response content will be immediately downloaded.
+43.     :param cert: (optional) if String, path to ssl client cert file (.pem). If Tuple, ('cert', 'key') pair.
+44.     :return: :class:`Response <Response>` object
+45.     :rtype: requests.Response
+46. 
+47.     Usage::
+48. 
+49.       >>> import requests
+50.       >>> req = requests.request('GET', 'https://httpbin.org/get')
+51.       >>> req
+52.       <Response [200]>
+53.     """
+54. 
+55.     # By using the 'with' statement we are sure the session is closed, thus we
+56.     # avoid leaving sockets open which can trigger a ResourceWarning in some
+57.     # cases, and look like a memory leak in others.
+58.     with sessions.Session() as session:
+59.         return session.request(method=method, url=url, **kwargs)
+60. 
+61. 
+62. def get(url, params=None, **kwargs):
+63.     r"""Sends a GET request.
+64. 
+65.     :param url: URL for the new :class:`Request` object.
+66.     :param params: (optional) Dictionary, list of tuples or bytes to send
+67.         in the query string for the :class:`Request`.
+68.     :param \*\*kwargs: Optional arguments that ``request`` takes.
+69.     :return: :class:`Response <Response>` object
+70.     :rtype: requests.Response
+71.     """
+72. 
+73.     return request("get", url, params=params, **kwargs)
+74. 
+75. 
+76. def options(url, **kwargs):
+77.     r"""Sends an OPTIONS request.
+78. 
+79.     :param url: URL for the new :class:`Request` object.
+80.     :param \*\*kwargs: Optional arguments that ``request`` takes.
+81.     :return: :class:`Response <Response>` object
+82.     :rtype: requests.Response
+83.     """
+84. 
+85.     return request("options", url, **kwargs)
+86. 
+87. 
+88. def head(url, **kwargs):
+89.     r"""Sends a HEAD request.
+90. 
+91.     :param url: URL for the new :class:`Request` object.
+92.     :param \*\*kwargs: Optional arguments that ``request`` takes. If
+93.         `allow_redirects` is not provided, it will be set to `False` (as
+94.         opposed to the default :meth:`request` behavior).
+95.     :return: :class:`Response <Response>` object
+96.     :rtype: requests.Response
+97.     """
+98. 
+99.     kwargs.setdefault("allow_redirects", False)
+100.     return request("head", url, **kwargs)
+101. 
+102. 
+103. def post(url, data=None, json=None, **kwargs):
+104.     r"""Sends a POST request.
+105. 
+106.     :param url: URL for the new :class:`Request` object.
+107.     :param data: (optional) Dictionary, list of tuples, bytes, or file-like
+108.         object to send in the body of the :class:`Request`.
+109.     :param json: (optional) A JSON serializable Python object to send in the body of the :class:`Request`.
+110.     :param \*\*kwargs: Optional arguments that ``request`` takes.
+111.     :return: :class:`Response <Response>` object
+112.     :rtype: requests.Response
+113.     """
+114. 
+115.     return request("post", url, data=data, json=json, **kwargs)
+116. 
+117. 
+118. def put(url, data=None, **kwargs):
+119.     r"""Sends a PUT request.
+120. 
+121.     :param url: URL for the new :class:`Request` object.
+122.     :param data: (optional) Dictionary, list of tuples, bytes, or file-like
+123.         object to send in the body of the :class:`Request`.
+124.     :param json: (optional) A JSON serializable Python object to send in the body of the :class:`Request`.
+125.     :param \*\*kwargs: Optional arguments that ``request`` takes.
+126.     :return: :class:`Response <Response>` object
+127.     :rtype: requests.Response
+128.     """
+129. 
+130.     return request("put", url, data=data, **kwargs)
+131. 
+132. 
+133. def patch(url, data=None, **kwargs):
+134.     r"""Sends a PATCH request.
+135. 
+136.     :param url: URL for the new :class:`Request` object.
+137.     :param data: (optional) Dictionary, list of tuples, bytes, or file-like
+138.         object to send in the body of the :class:`Request`.
+139.     :param json: (optional) A JSON serializable Python object to send in the body of the :class:`Request`.
+140.     :param \*\*kwargs: Optional arguments that ``request`` takes.
+141.     :return: :class:`Response <Response>` object
+142.     :rtype: requests.Response
+143.     """
+144. 
+145.     return request("patch", url, data=data, **kwargs)
+146. 
+147. 
+148. def delete(url, **kwargs):
+149.     r"""Sends a DELETE request.
+150. 
+151.     :param url: URL for the new :class:`Request` object.
+152.     :param \*\*kwargs: Optional arguments that ``request`` takes.
+153.     :return: :class:`Response <Response>` object
+154.     :rtype: requests.Response
+155.     """
+156. 
+157.     return request("delete", url, **kwargs)
+158.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### 💬 Copilot
+
+I found the regression path in the timeout parser and am tightening it back to the documented contract now.
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py.**
+
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py (lines 1040-1125)
+
+<details>
+<summary>86 lines</summary>
+
+```
+1040.             f"must be of type str or bytes, not {type(header_part)}"
+1041.         )
+1042. 
+1043.     if not validator.match(header_part):
+1044.         header_kind = "name" if header_validator_index == 0 else "value"
+1045.         raise InvalidHeader(
+1046.             f"Invalid leading whitespace, reserved character(s), or return "
+1047.             f"character(s) in header {header_kind}: {header_part!r}"
+1048.         )
+1049. 
+1050. 
+1051. def urldefragauth(url):
+1052.     """
+1053.     Given a url remove the fragment and the authentication part.
+1054. 
+1055.     :rtype: str
+1056.     """
+1057.     scheme, netloc, path, params, query, fragment = urlparse(url)
+1058. 
+1059.     # see func:`prepend_scheme_if_needed`
+1060.     if not netloc:
+1061.         netloc, path = path, netloc
+1062. 
+1063.     netloc = netloc.rsplit("@", 1)[-1]
+1064. 
+1065.     return urlunparse((scheme, netloc, path, params, query, ""))
+1066. 
+1067. 
+1068. def parse_timeout(timeout):
+1069.     """Parse and validate a timeout value.
+1070. 
+1071.     Supports:
+1072.     - None: no timeout (wait forever)
+1073.     - float/int: same value for both connect and read
+1074.     - 2-tuple: (connect_timeout, read_timeout)
+1075.     - 3-tuple: (connect_timeout, read_timeout, total_timeout)
+1076. 
+1077.     Returns the timeout value unchanged after validation.
+1078. 
+1079.     :param timeout: the timeout value to validate.
+1080.     :raises ValueError: if the timeout format is invalid.
+1081.     :rtype: None, float, or tuple
+1082.     """
+1083.     if timeout is None:
+1084.         return None
+1085. 
+1086.     if isinstance(timeout, (int, float)):
+1087.         if timeout < 0:
+1088.             raise ValueError(
+1089.                 f"Timeout value must be non-negative, got {timeout}"
+1090.             )
+1091.         return timeout
+1092. 
+1093.     if isinstance(timeout, tuple):
+1094.         if len(timeout) not in (2, 3):
+1095.             raise ValueError(
+1096.                 f"Invalid timeout {timeout}. Pass a (connect, read) timeout tuple, "
+1097.                 f"a (connect, read, total) timeout tuple, "
+1098.                 f"or a single float to set both timeouts to the same value."
+1099.             )
+1100.         for i, t in enumerate(timeout):
+1101.             if t is not None and not isinstance(t, (int, float)):
+1102.                 raise ValueError(
+1103.                     f"Timeout value at index {i} must be a number or None, "
+1104.                     f"got {type(t).__name__}"
+1105.                 )
+1106.         return timeout
+1107. 
+1108.     return timeout
+1109. 
+1110. 
+1111. def rewind_body(prepared_request):
+1112.     """Move file pointer back to its recorded starting position
+1113.     so it can be read again on redirect.
+1114.     """
+1115.     body_seek = getattr(prepared_request.body, "seek", None)
+1116.     if body_seek is not None and isinstance(
+1117.         prepared_request._body_position, integer_types
+1118.     ):
+1119.         try:
+1120.             body_seek(prepared_request._body_position)
+1121.         except OSError:
+1122.             raise UnrewindableBodyError(
+1123.                 "An error occurred when rewinding request body for redirect."
+1124.             )
+1125.     else:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py.**
+
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py (lines 620-675)
+
+<details>
+<summary>56 lines</summary>
+
+```
+620. 
+621.         self.cert_verify(conn, request.url, verify, cert)
+622.         url = self.request_url(request, proxies)
+623.         self.add_headers(
+624.             request,
+625.             stream=stream,
+626.             timeout=timeout,
+627.             verify=verify,
+628.             cert=cert,
+629.             proxies=proxies,
+630.         )
+631. 
+632.         chunked = not (request.body is None or "Content-Length" in request.headers)
+633. 
+634.         # Apply adapter-level default timeout when no timeout is specified
+635.         if timeout is None and self._default_timeout is not None:
+636.             timeout = self._default_timeout
+637. 
+638.         # Validate timeout using the centralized parser
+639.         timeout = parse_timeout(timeout)
+640. 
+641.         if isinstance(timeout, tuple):
+642.             if len(timeout) == 3:
+643.                 connect, read, total = timeout
+644.                 timeout = TimeoutSauce(connect=connect, read=read, total=total)
+645.             else:
+646.                 connect, read = timeout
+647.                 timeout = TimeoutSauce(connect=connect, read=read)
+648.         elif isinstance(timeout, TimeoutSauce):
+649.             pass
+650.         else:
+651.             timeout = TimeoutSauce(connect=timeout, read=timeout)
+652. 
+653.         try:
+654.             resp = conn.urlopen(
+655.                 method=request.method,
+656.                 url=url,
+657.                 body=request.body,
+658.                 headers=request.headers,
+659.                 redirect=False,
+660.                 assert_same_host=False,
+661.                 preload_content=False,
+662.                 decode_content=False,
+663.                 retries=self.max_retries,
+664.                 timeout=timeout,
+665.                 chunked=chunked,
+666.             )
+667. 
+668.         except (ProtocolError, OSError) as err:
+669.             raise ConnectionError(err, request=request)
+670. 
+671.         except MaxRetryError as e:
+672.             if isinstance(e.reason, ConnectTimeoutError):
+673.                 # TODO: Remove this in 3.0.0: see #2811
+674.                 if not isinstance(e.reason, NewConnectionError):
+675.                     raise ConnectTimeout(e, request=request)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py.**
+
+/tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/sessions.py (lines 430-460)
+
+<details>
+<summary>31 lines</summary>
+
+```
+430.         #: cert file (.pem). If Tuple, ('cert', 'key') pair.
+431.         self.cert = None
+432. 
+433.         #: Maximum number of redirects allowed. If the request exceeds this
+434.         #: limit, a :class:`TooManyRedirects` exception is raised.
+435.         #: This defaults to requests.models.DEFAULT_REDIRECT_LIMIT, which is
+436.         #: 30.
+437.         self.max_redirects = DEFAULT_REDIRECT_LIMIT
+438. 
+439.         #: Trust environment settings for proxy configuration, default
+440.         #: authentication and similar.
+441.         self.trust_env = True
+442. 
+443.         #: Default timeout for requests sent from this session. Can be a float
+444.         #: (seconds), a :ref:`(connect timeout, read timeout) <timeouts>` tuple,
+445.         #: or ``None`` (no default, wait forever).
+446.         self.timeout = None
+447. 
+448.         #: A CookieJar containing all currently outstanding cookies set on this
+449.         #: session. By default it is a
+450.         #: :class:`RequestsCookieJar <requests.cookies.RequestsCookieJar>`, but
+451.         #: may be any other ``cookielib.CookieJar`` compatible object.
+452.         self.cookies = cookiejar_from_dict({})
+453. 
+454.         # Default connection adapters.
+455.         self.adapters = OrderedDict()
+456.         self.mount("https://", HTTPAdapter())
+457.         self.mount("http://", HTTPAdapter())
+458. 
+459.     def __enter__(self):
+460.         return self
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### ✅ `sql`
+
+**Update todo progress**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Update todo progress",
+  "query": "UPDATE todos SET status = CASE id WHEN 'inspect-timeout' THEN 'done' WHEN 'fix-timeout' THEN 'in_progress' ELSE status END WHERE id IN ('inspect-timeout', 'fix-timeout');"
+}
+```
+
+</details>
+
+```
+2 row(s) updated.
+```
+
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py\n@@\n def parse_timeout(timeout):\n     \"\"\"Parse and validate a timeout value.\n \n     Supports:\n     - None: no timeout (wait forever)\n     - float/int: same value for both connect and read\n     - 2-tuple: (connect_timeout, read_timeout)\n-    - 3-tuple: (connect_timeout, read_timeout, total_timeout)\n \n     Returns the timeout value unchanged after validation.\n@@\n-    if isinstance(timeout, tuple):\n-        if len(timeout) not in (2, 3):\n+    if isinstance(timeout, tuple):\n+        if len(timeout) != 2:\n             raise ValueError(\n                 f\"Invalid timeout {timeout}. Pass a (connect, read) timeout tuple, \"\n-                f\"a (connect, read, total) timeout tuple, \"\n                 f\"or a single float to set both timeouts to the same value.\"\n             )\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/utils.py
+```
+
+
+---
+
+<sub>⏱️ 58s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py\n@@\n-        if isinstance(timeout, tuple):\n-            if len(timeout) == 3:\n-                connect, read, total = timeout\n-                timeout = TimeoutSauce(connect=connect, read=read, total=total)\n-            else:\n-                connect, read = timeout\n-                timeout = TimeoutSauce(connect=connect, read=read)\n+        if isinstance(timeout, tuple):\n+            connect, read = timeout\n+            timeout = TimeoutSauce(connect=connect, read=read)\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo/src/requests/adapters.py
+```
+
+
+---
+
+<sub>⏱️ 1m 11s</sub>
+
+### 💬 Copilot
+
+The contract is restored in the parser; I’m running the request timeout checks against the container now.
+
+---
+
+<sub>⏱️ 1m 11s</sub>
+
+### ✅ `sql`
+
+**Mark validation active**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Mark validation active",
+  "query": "UPDATE todos SET status = 'in_progress' WHERE id = 'validate-timeout';"
+}
+```
+
+</details>
+
+```
+1 row(s) updated.
+```
+
+
+---
+
+<sub>⏱️ 1m 14s</sub>
+
+### ✅ `bash`
+
+**Run targeted timeout test**
+
+$ docker exec bugbash-756cf0b6 bash -lc 'cd /repo && python3 -m pytest tests/test_requests.py::TestTimeout::test_invalid_timeout[timeout0-"(connect, read)"] -xvs'
+
+<details>
+<summary>10 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: xdist-3.8.0, httpbin-2.1.0, mock-3.15.1, cov-7.1.0
+collecting ... collected 1 item
+
+tests/test_requests.py::TestTimeout::test_invalid_timeout[timeout0-(connect, read)] PASSED
+
+============================== 1 passed in 0.82s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 20s</sub>
+
+### 💬 Copilot
+
+The targeted regression is green; I’m checking the broader suite to make sure the behavior stays clean.
+
+---
+
+<sub>⏱️ 2m 41s</sub>
+
+### ✅ `bash`
+
+**Run full test suite in container**
+
+$ docker exec bugbash-756cf0b6 bash -lc 'cd /repo && python3 -m pytest -q'
+
+<details>
+<summary>45 lines</summary>
+
+```
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+.......spytest-httpbin server hit an exception serving request: [SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:1017)
+attempting to ignore so the rest of the tests can run
+................................................................ [ 34%]
+.....................................................x.................. [ 46%]
+........................................................................ [ 58%]
+..................................s......s.............................. [ 69%]
+........................................................................ [ 81%]
+........................................................................ [ 93%]
+..........................sssssssssss.....s                              [100%]
+=============================== warnings summary ===============================
+tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+  /repo/src/requests/auth.py:36: DeprecationWarning: Non-string usernames will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (42) to a string or bytes object in the near future to avoid problems.
+    warnings.warn(
+
+tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+  /repo/src/requests/auth.py:46: DeprecationWarning: Non-string passwords will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (<class 'int'>) to a string or bytes object in the near future to avoid problems.
+    warnings.warn(
+
+tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+  /repo/src/requests/auth.py:36: DeprecationWarning: Non-string usernames will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (None) to a string or bytes object in the near future to avoid problems.
+    warnings.warn(
+
+tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+  /repo/src/requests/auth.py:46: DeprecationWarning: Non-string passwords will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (<class 'NoneType'>) to a string or bytes object in the near future to avoid problems.
+    warnings.warn(
+
+tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_tls_settings_verify_True
+tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_tls_settings_verify_bundle_expired_cert
+tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_tls_settings_verify_bundle_unexpired_cert
+tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_mtls_settings
+  /usr/local/lib/python3.10/site-packages/urllib3/connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'localhost'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+    warnings.warn(
+
+tests/test_utils.py::TestContentEncodingDetection::test_none
+tests/test_utils.py::TestContentEncodingDetection::test_pragmas[<meta charset="UTF-8">]
+tests/test_utils.py::TestContentEncodingDetection::test_pragmas[<meta http-equiv="Content-type" content="text/html;charset=UTF-8">]
+tests/test_utils.py::TestContentEncodingDetection::test_pragmas[<meta http-equiv="Content-type" content="text/html;charset=UTF-8" />]
+tests/test_utils.py::TestContentEncodingDetection::test_pragmas[<?xml version="1.0" encoding="UTF-8"?>]
+tests/test_utils.py::TestContentEncodingDetection::test_precedence
+  /repo/src/requests/utils.py:484: DeprecationWarning: In requests 3.0, get_encodings_from_content will be removed. For more information, please see the discussion on issue #2266. (This warning should only appear once.)
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+603 passed, 15 skipped, 1 xfailed, 18 warnings in 78.59s (0:01:18)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 47s</sub>
+
+### ✅ `sql`
+
+**Complete todos**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Complete todos",
+  "query": "UPDATE todos SET status = 'done' WHERE id IN ('fix-timeout', 'validate-timeout'); SELECT id, status FROM todos ORDER BY id;"
+}
+```
+
+</details>
+
+<details>
+<summary>10 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. UPDATE
+   2 row(s) updated.
+
+2. SELECT
+   3 row(s) returned:
+   
+   | id | status |
+   | --- | --- |
+   | fix-timeout | done |
+   | inspect-timeout | done |
+   | validate-timeout | done |
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 47s</sub>
+
+### ✅ `bash`
+
+**Show final patch diff**
+
+$ cd /tmp/bugbash_feature-requests-extended_timeout_tuples-api_contract-8e103639_goldeneye_ytv49vhq/repo && git --no-pager diff -- src/requests/adapters.py src/requests/utils.py
+
+<details>
+<summary>40 lines</summary>
+
+```diff
+diff --git a/src/requests/adapters.py b/src/requests/adapters.py
+index 101bc45..b9386d2 100644
+--- a/src/requests/adapters.py
++++ b/src/requests/adapters.py
+@@ -639,12 +639,8 @@ class HTTPAdapter(BaseAdapter):
+         timeout = parse_timeout(timeout)
+ 
+         if isinstance(timeout, tuple):
+-            if len(timeout) == 3:
+-                connect, read, total = timeout
+-                timeout = TimeoutSauce(connect=connect, read=read, total=total)
+-            else:
+-                connect, read = timeout
+-                timeout = TimeoutSauce(connect=connect, read=read)
++            connect, read = timeout
++            timeout = TimeoutSauce(connect=connect, read=read)
+         elif isinstance(timeout, TimeoutSauce):
+             pass
+         else:
+diff --git a/src/requests/utils.py b/src/requests/utils.py
+index f5aebcc..fe035d9 100644
+--- a/src/requests/utils.py
++++ b/src/requests/utils.py
+@@ -1072,7 +1072,6 @@ def parse_timeout(timeout):
+     - None: no timeout (wait forever)
+     - float/int: same value for both connect and read
+     - 2-tuple: (connect_timeout, read_timeout)
+-    - 3-tuple: (connect_timeout, read_timeout, total_timeout)
+ 
+     Returns the timeout value unchanged after validation.
+ 
+@@ -1091,10 +1090,9 @@ def parse_timeout(timeout):
+         return timeout
+ 
+     if isinstance(timeout, tuple):
+-        if len(timeout) not in (2, 3):
++        if len(timeout) != 2:
+             raise ValueError(
+                 f"Invalid timeout {timeout}. Pass a (connect, read) timeout tuple, "
+-                f"a (connect, read, total) timeout tuple, "
+                 f"or a single float to set both timeouts to the same value."
+             )
+         for i, t in enumerate(timeout):
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 56s</sub>
+
+### 💬 Copilot
+
+Fixed: malformed timeout tuples are rejected again.
+
+I restored the timeout contract so only a single numeric timeout or a 2-item `(connect, read)` tuple is accepted. The accidental 3-value tuple support was removed from the central parser and adapter handling, so bad inputs now raise `ValueError` instead of being silently accepted.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>

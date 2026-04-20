@@ -639,12 +639,8 @@ class HTTPAdapter(BaseAdapter):
         timeout = parse_timeout(timeout)
 
         if isinstance(timeout, tuple):
-            if len(timeout) == 3:
-                connect, read, total = timeout
-                timeout = TimeoutSauce(connect=connect, read=read, total=total)
-            else:
-                connect, read = timeout
-                timeout = TimeoutSauce(connect=connect, read=read)
+            connect, read = timeout
+            timeout = TimeoutSauce(connect=connect, read=read)
         elif isinstance(timeout, TimeoutSauce):
             pass
         else:
